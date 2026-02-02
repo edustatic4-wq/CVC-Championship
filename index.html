@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVC Balloon Pop | EduStatic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-light: #87CEEB;
+            --sky-dark: #4A90D9;
+            --balloon-red: #FF6B6B;
+            --balloon-blue: #4ECDC4;
+            --balloon-yellow: #FFE66D;
+            --balloon-purple: #A78BFA;
+            --balloon-pink: #FF85A2;
+            --balloon-green: #7ED957;
+            --balloon-orange: #FF9F43;
+            --cloud-white: #FFFFFF;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* Sky Background */
+        .sky-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #87CEEB 0%, 
+                #B8E0F6 40%,
+                #E8F4FA 70%,
+                #FFF5E6 100%);
+            z-index: -3;
+        }
+
+        /* Animated Clouds */
+        .cloud {
+            position: fixed;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.9;
+            z-index: -1;
+            animation: float-cloud linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 50%;
+            height: 100%;
+            top: -50%;
+            left: 20%;
+        }
+
+        .cloud::after {
+            width: 60%;
+            height: 80%;
+            top: -30%;
+            right: 15%;
+        }
+
+        @keyframes float-cloud {
+            0% { transform: translateX(-150%); }
+            100% { transform: translateX(100vw); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(74, 144, 217, 0.3);
+            border: 4px solid var(--sky-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--balloon-red), 
+                var(--balloon-orange), 
+                var(--balloon-yellow), 
+                var(--balloon-green), 
+                var(--balloon-blue), 
+                var(--balloon-purple));
+            background-size: 200% 100%;
+            animation: rainbow-slide 3s linear infinite;
+        }
+
+        @keyframes rainbow-slide {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.3);
+        }
+
+        .logo-icon {
+            font-size: 50px;
+            animation: balloon-float 2s ease-in-out infinite;
+        }
+
+        @keyframes balloon-float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .title-section h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 26px;
+            background: linear-gradient(135deg, var(--sky-dark), var(--balloon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-section p {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--sky-dark), var(--balloon-blue));
+            color: white;
+            padding: 10px 18px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 80px;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.4);
+        }
+
+        .stat-box.gold {
+            background: linear-gradient(135deg, #FFD700, #FF9F43);
+        }
+
+        .stat-box.pink {
+            background: linear-gradient(135deg, var(--balloon-pink), var(--balloon-purple));
+        }
+
+        .stat-label {
+            font-size: 10px;
+            opacity: 0.9;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: 'Fredoka One', cursive;
+            font-size: 24px;
+        }
+
+        /* Game Container */
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(74, 144, 217, 0.3);
+            border: 4px solid var(--sky-dark);
+            overflow: hidden;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start Screen */
+        .start-screen {
+            padding: 50px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, #E8F4FA 0%, #fff 100%);
+        }
+
+        .balloon-cluster {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .balloon-cluster span {
+            display: inline-block;
+            animation: cluster-float 2s ease-in-out infinite;
+        }
+
+        .balloon-cluster span:nth-child(1) { animation-delay: 0s; }
+        .balloon-cluster span:nth-child(2) { animation-delay: 0.3s; }
+        .balloon-cluster span:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes cluster-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .start-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 38px;
+            background: linear-gradient(135deg, var(--balloon-red), var(--balloon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .start-screen .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .name-entry {
+            margin-bottom: 20px;
+        }
+
+        .name-entry label {
+            display: block;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            color: var(--sky-dark);
+            margin-bottom: 12px;
+        }
+
+        .name-entry input {
+            width: 100%;
+            max-width: 350px;
+            padding: 16px 24px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            border: 4px solid var(--balloon-blue);
+            border-radius: 50px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--sky-dark);
+        }
+
+        .name-entry input:focus {
+            border-color: var(--balloon-purple);
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+            transform: scale(1.02);
+        }
+
+        .name-entry input::placeholder {
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        /* Game Mode Selection */
+        .mode-selection {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .mode-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            width: 280px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 4px solid #e0e0e0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .mode-card.selected {
+            border-color: var(--balloon-blue);
+            background: linear-gradient(135deg, #E8F8F7 0%, #fff 100%);
+        }
+
+        .mode-card .mode-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .mode-card h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--sky-dark);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .mode-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .instructions-box {
+            background: linear-gradient(135deg, #E8F4FA 0%, #F5E6FF 100%);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 0 auto 25px;
+            border: 3px solid var(--balloon-blue);
+        }
+
+        .instructions-box h4 {
+            color: var(--sky-dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .instructions-box ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .instructions-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .instructions-box li::before {
+            content: "🎈";
+            position: absolute;
+            left: 0;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--balloon-red), var(--balloon-pink));
+            color: white;
+            border: none;
+            padding: 18px 55px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 26px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5);
+        }
+
+        .start-footer {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(74, 144, 217, 0.2);
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--sky-dark);
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+            padding: 10px 20px;
+            background: rgba(74, 144, 217, 0.1);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            background: rgba(74, 144, 217, 0.2);
+            transform: scale(1.05);
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* Game Screen */
+        .game-screen {
+            padding: 30px;
+            background: linear-gradient(180deg, #E8F4FA 0%, #fff 100%);
+            min-height: 600px;
+            position: relative;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .round-badge {
+            background: linear-gradient(135deg, var(--balloon-purple), var(--balloon-pink));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+        }
+
+        .progress-container {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .progress-bar {
+            height: 16px;
+            background: rgba(74, 144, 217, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--sky-dark);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--balloon-blue), var(--balloon-green), var(--balloon-yellow));
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 700;
+            color: var(--sky-dark);
+        }
+
+        /* Sound Button */
+        .sound-area {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .sound-btn {
+            background: linear-gradient(135deg, var(--balloon-orange), var(--balloon-yellow));
+            border: none;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            font-size: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 159, 67, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sound-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 159, 67, 0.5);
+        }
+
+        .sound-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sound-btn.playing {
+            animation: sound-pulse 0.5s ease infinite;
+        }
+
+        @keyframes sound-pulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(255, 159, 67, 0.4); }
+            50% { box-shadow: 0 10px 60px rgba(255, 159, 67, 0.7), 0 0 80px rgba(255, 159, 67, 0.5); }
+        }
+
+        .sound-hint {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Balloons Area */
+        .balloons-area {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            min-height: 200px;
+        }
+
+        .balloon {
+            position: relative;
+            width: 100px;
+            height: 120px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: balloon-bob 3s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) { animation-delay: 0s; }
+        .balloon:nth-child(2) { animation-delay: 0.5s; }
+        .balloon:nth-child(3) { animation-delay: 1s; }
+        .balloon:nth-child(4) { animation-delay: 1.5s; }
+        .balloon:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes balloon-bob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .balloon:hover {
+            transform: scale(1.15) !important;
+        }
+
+        .balloon-body {
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.1),
+                        inset 10px 10px 30px rgba(255,255,255,0.4),
+                        0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .balloon-body::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+        }
+
+        .balloon-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 28px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .balloon-string {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(180deg, #666 0%, #999 100%);
+            transform-origin: top;
+        }
+
+        .balloon.red .balloon-body { background: linear-gradient(135deg, #FF6B6B, #EE5A5A); }
+        .balloon.blue .balloon-body { background: linear-gradient(135deg, #4ECDC4, #26A69A); }
+        .balloon.yellow .balloon-body { background: linear-gradient(135deg, #FFE66D, #FFC107); }
+        .balloon.purple .balloon-body { background: linear-gradient(135deg, #A78BFA, #8B5CF6); }
+        .balloon.pink .balloon-body { background: linear-gradient(135deg, #FF85A2, #EC407A); }
+        .balloon.green .balloon-body { background: linear-gradient(135deg, #7ED957, #4CAF50); }
+        .balloon.orange .balloon-body { background: linear-gradient(135deg, #FF9F43, #F57C00); }
+
+        .balloon.correct {
+            animation: pop-correct 0.5s ease forwards;
+        }
+
+        @keyframes pop-correct {
+            0% { transform: scale(1); opacity: 1; }
+            30% { transform: scale(1.3); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .balloon.wrong {
+            animation: shake-wrong 0.5s ease;
+        }
+
+        @keyframes shake-wrong {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px) rotate(-5deg); }
+            75% { transform: translateX(15px) rotate(5deg); }
+        }
+
+        .balloon.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Pop Particles */
+        .pop-particle {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: particle-burst 0.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes particle-burst {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0) translate(var(--tx), var(--ty)); }
+        }
+
+        /* Feedback */
+        .feedback-box {
+            text-align: center;
+            padding: 15px 25px;
+            border-radius: 16px;
+            margin-top: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-box.show {
+            opacity: 1;
+        }
+
+        .feedback-box.success {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            color: #2E7D32;
+            border: 3px solid #81C784;
+        }
+
+        .feedback-box.error {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            color: #C62828;
+            border: 3px solid #EF5350;
+        }
+
+        /* Level Complete */
+        .level-complete-screen {
+            padding: 50px;
+            text-align: center;
+            background: linear-gradient(180deg, #FFF5E6 0%, #fff 100%);
+            min-height: 500px;
+        }
+
+        .level-complete-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 42px;
+            background: linear-gradient(135deg, var(--balloon-red), var(--balloon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .celebration-balloons {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .words-popped {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .word-badge {
+            background: linear-gradient(135deg, var(--balloon-blue), var(--balloon-purple));
+            color: white;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .level-stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .level-stat {
+            background: white;
+            padding: 18px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 3px solid var(--balloon-blue);
+        }
+
+        .level-stat-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .level-stat-value {
+            font-family: 'Fredoka One', cursive;
+            font-size: 32px;
+            color: var(--sky-dark);
+        }
+
+        .btn-continue {
+            background: linear-gradient(135deg, var(--balloon-blue), var(--balloon-green));
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(78, 205, 196, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn-continue:hover {
+            transform: scale(1.05);
+        }
+
+        /* Game Complete */
+        .game-complete-screen {
+            padding: 50px;
+            text-align: center;
+            background: linear-gradient(180deg, #FFE6F5 0%, #fff 100%);
+            min-height: 500px;
+        }
+
+        .game-complete-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 36px;
+            color: var(--balloon-purple);
+            margin-bottom: 15px;
+        }
+
+        .crown-icon {
+            font-size: 80px;
+            animation: crown-bounce 1s ease infinite;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        @keyframes crown-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .final-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .final-stat {
+            background: white;
+            padding: 22px 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 4px solid var(--gold);
+        }
+
+        .final-stat-value {
+            font-family: 'Fredoka One', cursive;
+            font-size: 38px;
+            background: linear-gradient(135deg, var(--balloon-red), var(--balloon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-play-again {
+            background: linear-gradient(135deg, var(--balloon-red), var(--balloon-pink));
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn-play-again:hover {
+            transform: scale(1.05);
+        }
+
+        /* EduStatic Branding */
+        .edustatic-branding {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .brand-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            background: linear-gradient(135deg, var(--sky-dark), var(--balloon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sky-dark), var(--balloon-purple));
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .brand-link:hover {
+            transform: scale(1.05);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s ease-out forwards;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .title-section h1 {
+                font-size: 20px;
+            }
+
+            .mode-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .mode-card {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .balloon {
+                width: 80px;
+                height: 100px;
+            }
+
+            .balloon-text {
+                font-size: 22px;
+            }
+
+            .sound-btn {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sky-bg"></div>
+    <div id="clouds"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="EduStatic_Logo.png" alt="EduStatic" class="logo-img">
+                    <div class="logo-icon">🎈</div>
+                    <div class="title-section">
+                        <h1>🎈 CVC Balloon Pop 🎈</h1>
+                        <p>✨ Learning Made Magical with AI ✨</p>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-box gold">
+                        <div class="stat-label">⭐ Score</div>
+                        <div class="stat-value" id="scoreDisplay">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">🎯 Round</div>
+                        <div class="stat-value" id="roundDisplay">1</div>
+                    </div>
+                    <div class="stat-box pink">
+                        <div class="stat-label">💖 Streak</div>
+                        <div class="stat-value" id="streakDisplay">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-container">
+            <!-- Start Screen -->
+            <div class="screen active" id="startScreen">
+                <div class="start-screen">
+                    <div class="balloon-cluster">
+                        <span>🎈</span>
+                        <span>🎈</span>
+                        <span>🎈</span>
+                    </div>
+                    <h2>Pop the Word Balloons!</h2>
+                    <p class="subtitle">Listen carefully and pop the right balloon!</p>
+
+                    <!-- Name Entry -->
+                    <div class="name-entry">
+                        <label for="playerName">🎈 What's your name, Popper?</label>
+                        <input type="text" id="playerName" placeholder="Enter your name..." maxlength="20">
+                    </div>
+
+                    <h3 style="color: var(--sky-dark); margin: 20px 0 15px;">Choose Your Game Mode:</h3>
+                    
+                    <div class="mode-selection">
+                        <div class="mode-card selected" id="mode1" onclick="selectMode(1)">
+                            <div class="mode-icon">🔊</div>
+                            <h3>Word Pop</h3>
+                            <p>Hear a CVC word and pop the balloon with that word!</p>
+                        </div>
+                        <div class="mode-card" id="mode2" onclick="selectMode(2)">
+                            <div class="mode-icon">🅰️</div>
+                            <h3>Vowel Pop</h3>
+                            <p>Listen to a CVC word and pop the balloon with the correct vowel sound!</p>
+                        </div>
+                    </div>
+
+                    <div class="instructions-box">
+                        <h4>🎮 How to Play:</h4>
+                        <ul>
+                            <li>Click the speaker button to hear the word</li>
+                            <li>Find and pop the matching balloon!</li>
+                            <li>Build your streak for bonus points</li>
+                            <li>Complete all rounds to become a champion!</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-start" onclick="startGame()">
+                        🎉 Start Popping!
+                    </button>
+
+                    <!-- EduStatic Website Footer -->
+                    <div class="start-footer">
+                        <a href="https://www.edustatic.com" target="_blank" class="footer-link">
+                            <img src="EduStatic_Logo.png" alt="EduStatic" class="footer-logo">
+                            <span>www.edustatic.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="screen" id="gameScreen">
+                <div class="game-screen">
+                    <div class="game-header">
+                        <div class="round-badge" id="roundBadge">Round 1 of 10</div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">0 / 10</div>
+                        </div>
+                    </div>
+
+                    <div class="sound-area">
+                        <button class="sound-btn" id="soundBtn" onclick="playWord()">
+                            🔊
+                        </button>
+                        <p class="sound-hint" id="soundHint">Click to hear the word!</p>
+                    </div>
+
+                    <div class="balloons-area" id="balloonsArea">
+                        <!-- Balloons will be generated here -->
+                    </div>
+
+                    <div class="feedback-box" id="feedbackBox"></div>
+                </div>
+            </div>
+
+            <!-- Level Complete Screen -->
+            <div class="screen" id="levelCompleteScreen">
+                <div class="level-complete-screen">
+                    <div class="celebration-balloons">🎈🎉🎈</div>
+                    <h2>Round Complete!</h2>
+                    <p style="font-size: 18px; color: #666;" id="levelCompleteMessage">You're a balloon popping pro!</p>
+
+                    <h3 style="color: var(--sky-dark); margin: 20px 0 10px;">Words Popped:</h3>
+                    <div class="words-popped" id="wordsPopped"></div>
+
+                    <div class="level-stats">
+                        <div class="level-stat">
+                            <div class="level-stat-label">Points Earned</div>
+                            <div class="level-stat-value" id="levelPoints">0</div>
+                        </div>
+                        <div class="level-stat">
+                            <div class="level-stat-label">Best Streak</div>
+                            <div class="level-stat-value" id="levelStreak">0</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-continue" onclick="nextRound()">
+                        Continue → Round <span id="nextRoundNum">2</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Complete Screen -->
+            <div class="screen" id="gameCompleteScreen">
+                <div class="game-complete-screen">
+                    <span class="crown-icon">👑</span>
+                    <h2 id="gameCompleteTitle">🌟 Balloon Pop Champion! 🌟</h2>
+                    <p style="font-size: 18px; color: #666; margin-bottom: 20px;" id="gameCompleteMessage">
+                        You've popped all the balloons!
+                    </p>
+
+                    <div class="final-stats">
+                        <div class="final-stat">
+                            <div class="level-stat-label">Total Score</div>
+                            <div class="final-stat-value" id="finalScore">0</div>
+                        </div>
+                        <div class="final-stat">
+                            <div class="level-stat-label">Words Learned</div>
+                            <div class="final-stat-value" id="finalWords">0</div>
+                        </div>
+                        <div class="final-stat">
+                            <div class="level-stat-label">Best Streak</div>
+                            <div class="final-stat-value" id="finalStreak">0</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-play-again" onclick="restartGame()">
+                        🔄 Play Again
+                    </button>
+
+                    <div class="edustatic-branding">
+                        <p style="font-size: 12px; color: #888; margin-bottom: 8px;">Powered by</p>
+                        <p class="brand-name">EduStatic</p>
+                        <p style="font-size: 13px; color: #888; font-style: italic; margin: 5px 0;">
+                            Learning Made Magical with AI
+                        </p>
+                        <a href="https://www.edustatic.com" target="_blank" class="brand-link">
+                            www.edustatic.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // GAME CONFIGURATION
+        // ========================================
+        
+        const cvcWords = {
+            a: ["CAT", "BAT", "HAT", "SAT", "MAT", "RAT", "PAT", "TAP", "CAP", "MAP", "NAP", "LAP", "DAD", "MAD", "SAD", "BAD", "PAD", "BAG", "TAG", "RAG", "WAG", "JAM", "HAM", "RAM", "CAN", "FAN", "MAN", "PAN", "RAN", "VAN"],
+            e: ["BED", "RED", "LED", "FED", "WED", "PET", "SET", "GET", "LET", "MET", "NET", "WET", "VET", "BET", "JET", "PEN", "HEN", "MEN", "TEN", "DEN", "PEG", "LEG", "BEG", "KEG"],
+            i: ["BIG", "DIG", "FIG", "JIG", "PIG", "RIG", "WIG", "BIT", "FIT", "HIT", "KIT", "PIT", "SIT", "WIT", "LIT", "DIP", "HIP", "LIP", "RIP", "SIP", "TIP", "ZIP", "BIN", "DIN", "FIN", "PIN", "TIN", "WIN", "KID", "LID", "RID"],
+            o: ["BOX", "FOX", "COT", "DOT", "GOT", "HOT", "JOT", "LOT", "NOT", "POT", "ROT", "COP", "HOP", "MOP", "POP", "TOP", "COB", "JOB", "MOB", "ROB", "SOB", "DOG", "FOG", "HOG", "JOG", "LOG", "BOG", "NOD", "POD", "ROD"],
+            u: ["BUD", "CUD", "DUD", "MUD", "BUG", "DUG", "HUG", "JUG", "MUG", "PUG", "RUG", "TUG", "BUN", "FUN", "GUN", "NUN", "PUN", "RUN", "SUN", "BUS", "CUP", "PUP", "CUT", "GUT", "HUT", "NUT", "RUT", "TUB", "CUB", "RUB", "SUB"]
+        };
+
+        const balloonColors = ['red', 'blue', 'yellow', 'purple', 'pink', 'green', 'orange'];
+        const vowels = ['A', 'E', 'I', 'O', 'U'];
+
+        // ========================================
+        // GAME STATE
+        // ========================================
+        
+        let gameState = {
+            mode: 1, // 1 = Word Pop, 2 = Vowel Pop
+            currentRound: 1,
+            totalRounds: 10,
+            currentWord: '',
+            currentVowel: '',
+            score: 0,
+            streak: 0,
+            bestStreak: 0,
+            wordsLearned: [],
+            isAnswering: false,
+            roundWordsLearned: [],
+            playerName: ''
+        };
+
+        // ========================================
+        // SPEECH SYNTHESIS
+        // ========================================
+        
+        function speakWord(word) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(word.toLowerCase());
+                utterance.rate = 0.7;
+                utterance.pitch = 1.1;
+                utterance.volume = 1;
+                
+                // Try to find a good voice
+                const voices = window.speechSynthesis.getVoices();
+                const preferredVoice = voices.find(v => 
+                    v.name.includes('Samantha') || 
+                    v.name.includes('Google') || 
+                    v.lang.startsWith('en-US')
+                );
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                
+                const soundBtn = document.getElementById('soundBtn');
+                soundBtn.classList.add('playing');
+                
+                utterance.onend = () => {
+                    soundBtn.classList.remove('playing');
+                };
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Preload voices
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // ========================================
+        // UI FUNCTIONS
+        // ========================================
+        
+        function selectMode(mode) {
+            gameState.mode = mode;
+            document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('selected'));
+            document.getElementById(`mode${mode}`).classList.add('selected');
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function updateStats() {
+            document.getElementById('scoreDisplay').textContent = gameState.score;
+            document.getElementById('roundDisplay').textContent = gameState.currentRound;
+            document.getElementById('streakDisplay').textContent = gameState.streak;
+        }
+
+        function updateProgress() {
+            const percent = ((gameState.currentRound - 1) / gameState.totalRounds) * 100;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressText').textContent = `${gameState.currentRound - 1} / ${gameState.totalRounds}`;
+            document.getElementById('roundBadge').textContent = `Round ${gameState.currentRound} of ${gameState.totalRounds}`;
+        }
+
+        function showFeedback(message, isSuccess) {
+            const box = document.getElementById('feedbackBox');
+            box.textContent = message;
+            box.className = 'feedback-box show ' + (isSuccess ? 'success' : 'error');
+            
+            setTimeout(() => {
+                box.classList.remove('show');
+            }, 1500);
+        }
+
+        // ========================================
+        // GAME FUNCTIONS
+        // ========================================
+        
+        function startGame() {
+            const nameInput = document.getElementById('playerName');
+            const playerName = nameInput.value.trim() || 'Popper';
+            
+            gameState = {
+                mode: gameState.mode,
+                currentRound: 1,
+                totalRounds: 10,
+                currentWord: '',
+                currentVowel: '',
+                score: 0,
+                streak: 0,
+                bestStreak: 0,
+                wordsLearned: [],
+                isAnswering: false,
+                roundWordsLearned: [],
+                playerName: playerName
+            };
+            
+            updateStats();
+            showScreen('gameScreen');
+            loadRound();
+        }
+
+        function loadRound() {
+            gameState.isAnswering = false;
+            
+            // Pick a random vowel and word
+            const vowel = vowels[Math.floor(Math.random() * vowels.length)].toLowerCase();
+            const words = cvcWords[vowel];
+            const word = words[Math.floor(Math.random() * words.length)];
+            
+            gameState.currentWord = word;
+            gameState.currentVowel = vowel.toUpperCase();
+            
+            // Update hint
+            if (gameState.mode === 1) {
+                document.getElementById('soundHint').textContent = "Click to hear the word!";
+            } else {
+                document.getElementById('soundHint').textContent = "Listen for the vowel sound!";
+            }
+            
+            // Generate balloons
+            generateBalloons();
+            updateProgress();
+        }
+
+        function generateBalloons() {
+            const container = document.getElementById('balloonsArea');
+            container.innerHTML = '';
+            
+            if (gameState.mode === 1) {
+                // Word Pop Mode - show words on balloons
+                const distractors = getDistractorWords(gameState.currentWord, 3);
+                const allWords = shuffleArray([gameState.currentWord, ...distractors]);
+                
+                allWords.forEach((word, index) => {
+                    const balloon = createBalloon(word, balloonColors[index % balloonColors.length]);
+                    container.appendChild(balloon);
+                });
+            } else {
+                // Vowel Pop Mode - show vowels on balloons
+                const shuffledVowels = shuffleArray([...vowels]);
+                
+                shuffledVowels.forEach((vowel, index) => {
+                    const balloon = createBalloon(vowel, balloonColors[index % balloonColors.length]);
+                    container.appendChild(balloon);
+                });
+            }
+        }
+
+        function createBalloon(text, color) {
+            const balloon = document.createElement('div');
+            balloon.className = `balloon ${color}`;
+            balloon.innerHTML = `
+                <div class="balloon-body">
+                    <span class="balloon-text">${text}</span>
+                </div>
+                <div class="balloon-string"></div>
+            `;
+            balloon.onclick = () => popBalloon(text, balloon);
+            return balloon;
+        }
+
+        function getDistractorWords(correctWord, count) {
+            const allWords = [];
+            Object.values(cvcWords).forEach(words => allWords.push(...words));
+            
+            const distractors = [];
+            const filtered = allWords.filter(w => w !== correctWord);
+            
+            while (distractors.length < count && filtered.length > 0) {
+                const index = Math.floor(Math.random() * filtered.length);
+                distractors.push(filtered.splice(index, 1)[0]);
+            }
+            
+            return distractors;
+        }
+
+        function playWord() {
+            speakWord(gameState.currentWord);
+        }
+
+        function popBalloon(selected, balloon) {
+            if (gameState.isAnswering) return;
+            gameState.isAnswering = true;
+            
+            const isCorrect = gameState.mode === 1 
+                ? selected === gameState.currentWord
+                : selected === gameState.currentVowel;
+            
+            if (isCorrect) {
+                balloon.classList.add('correct');
+                createPopParticles(balloon);
+                playPopSound(true);
+                
+                gameState.score += 10 + (gameState.streak * 2);
+                gameState.streak++;
+                if (gameState.streak > gameState.bestStreak) {
+                    gameState.bestStreak = gameState.streak;
+                }
+                gameState.wordsLearned.push(gameState.currentWord);
+                gameState.roundWordsLearned.push(gameState.currentWord);
+                
+                const encouragements = [
+                    `🎈 POP! Amazing, ${gameState.playerName}!`,
+                    `🌟 Perfect, ${gameState.playerName}!`,
+                    `🎉 You got it, ${gameState.playerName}!`,
+                    `✨ Fantastic, ${gameState.playerName}!`,
+                    `💫 Superstar, ${gameState.playerName}!`
+                ];
+                showFeedback(encouragements[Math.floor(Math.random() * encouragements.length)], true);
+                
+                updateStats();
+                
+                // Disable other balloons
+                document.querySelectorAll('.balloon').forEach(b => {
+                    if (b !== balloon) b.classList.add('disabled');
+                });
+                
+                setTimeout(() => {
+                    gameState.currentRound++;
+                    
+                    if (gameState.currentRound > gameState.totalRounds) {
+                        showRoundComplete();
+                    } else {
+                        loadRound();
+                    }
+                }, 1000);
+                
+            } else {
+                balloon.classList.add('wrong');
+                playPopSound(false);
+                
+                gameState.streak = 0;
+                updateStats();
+                
+                showFeedback("🔄 Try again!", false);
+                
+                setTimeout(() => {
+                    balloon.classList.remove('wrong');
+                    gameState.isAnswering = false;
+                }, 600);
+            }
+        }
+
+        function createPopParticles(balloon) {
+            const rect = balloon.getBoundingClientRect();
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#FF85A2', '#7ED957'];
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'pop-particle';
+                particle.style.left = `${rect.left + rect.width / 2}px`;
+                particle.style.top = `${rect.top + rect.height / 2}px`;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.setProperty('--tx', `${(Math.random() - 0.5) * 200}px`);
+                particle.style.setProperty('--ty', `${(Math.random() - 0.5) * 200}px`);
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 800);
+            }
+        }
+
+        function playPopSound(success) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            if (success) {
+                // Pop sound + success chime
+                const noise = audioContext.createBufferSource();
+                const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 0.1, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < buffer.length; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                noise.buffer = buffer;
+                
+                const filter = audioContext.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 1000;
+                
+                const gain = audioContext.createGain();
+                gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioContext.destination);
+                noise.start();
+                noise.stop(audioContext.currentTime + 0.1);
+                
+                // Success chime
+                setTimeout(() => {
+                    const osc = audioContext.createOscillator();
+                    const oscGain = audioContext.createGain();
+                    osc.connect(oscGain);
+                    oscGain.connect(audioContext.destination);
+                    osc.frequency.setValueAtTime(880, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(1100, audioContext.currentTime + 0.1);
+                    oscGain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    oscGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioContext.currentTime + 0.3);
+                }, 50);
+            } else {
+                // Wrong sound
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.frequency.setValueAtTime(200, audioContext.currentTime);
+                osc.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                osc.start();
+                osc.stop(audioContext.currentTime + 0.2);
+            }
+        }
+
+        function showRoundComplete() {
+            showScreen('levelCompleteScreen');
+            
+            document.getElementById('levelCompleteMessage').textContent = 
+                `Amazing job, ${gameState.playerName}! You're a balloon popping pro! 🎈`;
+            
+            const container = document.getElementById('wordsPopped');
+            container.innerHTML = '';
+            gameState.roundWordsLearned.forEach(word => {
+                const badge = document.createElement('div');
+                badge.className = 'word-badge';
+                badge.textContent = word;
+                container.appendChild(badge);
+            });
+            
+            document.getElementById('levelPoints').textContent = gameState.roundWordsLearned.length * 10;
+            document.getElementById('levelStreak').textContent = gameState.bestStreak;
+            document.getElementById('nextRoundNum').textContent = '1';
+            
+            // Update button for game complete
+            const btn = document.querySelector('.btn-continue');
+            btn.textContent = "🏆 See Final Results";
+            btn.onclick = showGameComplete;
+            
+            createConfetti();
+        }
+
+        function nextRound() {
+            gameState.currentRound = 1;
+            gameState.roundWordsLearned = [];
+            showScreen('gameScreen');
+            loadRound();
+        }
+
+        function showGameComplete() {
+            showScreen('gameCompleteScreen');
+            
+            document.getElementById('gameCompleteTitle').textContent = 
+                `🌟 ${gameState.playerName} is a Balloon Pop Champion! 🌟`;
+            document.getElementById('gameCompleteMessage').textContent = 
+                `Congratulations, ${gameState.playerName}! You've popped all the balloons!`;
+            
+            document.getElementById('finalScore').textContent = gameState.score;
+            document.getElementById('finalWords').textContent = gameState.wordsLearned.length;
+            document.getElementById('finalStreak').textContent = gameState.bestStreak;
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createConfetti, i * 400);
+            }
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        // ========================================
+        // UTILITIES
+        // ========================================
+        
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#A78BFA', '#FF85A2', '#7ED957', '#FF9F43'];
+            
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                confetti.style.width = `${5 + Math.random() * 10}px`;
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function createClouds() {
+            const container = document.getElementById('clouds');
+            
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                cloud.style.width = `${100 + Math.random() * 150}px`;
+                cloud.style.height = `${40 + Math.random() * 30}px`;
+                cloud.style.top = `${Math.random() * 40}%`;
+                cloud.style.animationDuration = `${30 + Math.random() * 30}s`;
+                cloud.style.animationDelay = `${-Math.random() * 30}s`;
+                document.body.appendChild(cloud);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', createClouds);
+    </script>
+</body>
+</html>
